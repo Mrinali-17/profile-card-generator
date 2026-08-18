@@ -1,0 +1,12 @@
+{
+  "name": "profile-card-generator",
+  "version": "1.0.0",
+  "description": "User Profile Card Generator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

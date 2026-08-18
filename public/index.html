@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="brand-logo">Profile Card Generator</div>
+        <div class="nav-links">
+            <a href="#" id="nav-home" class="active-link">Home</a>
+            <a href="#" id="nav-create">Create</a>
+            <a href="#" id="nav-directory">Directory</a>
+        </div>
+    </nav>
+
+    <main class="app-layout">
+        <section id="screen-home" class="screen-section">
+            <div class="hero-container">
+                <h1>User Profile Card Generator</h1>
+                <p>Generate, manage, and share corporate profiles across your organization.</p>
+                <button id="cta-btn" class="primary-btn">Get Started</button>
+            </div>
+        </section>
+
+        <section id="screen-create" class="screen-section hidden-layer">
+            <div class="form-container">
+                <h2 id="form-heading">New Profile Entry</h2>
+                <form id="user-details-form">
+                    <input type="hidden" id="editRecordId">
+                    
+                    <div class="input-block">
+                        <label for="profilePic">Upload Profile Photo (Optional)</label>
+                        <input type="file" id="profilePic" accept="image/*" class="file-input">
+                        <small id="file-help-text" class="help-text hidden-layer">Leave blank to keep existing photo.</small>
+                    </div>
+
+                    <div class="input-block">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="input-block">
+                        <label for="shortBio">Professional Summary</label>
+                        <textarea id="shortBio" required rows="4" maxlength="1000"></textarea>
+                    </div>
+                    <div class="input-block">
+                        <label for="skillSet">Core Competencies (comma separated)</label>
+                        <input type="text" id="skillSet" required>
+                    </div>
+                    <div class="input-block">
+                        <label for="socialUrl">Portfolio / LinkedIn URL</label>
+                        <input type="url" id="socialUrl" required>
+                    </div>
+                    
+                    <button type="submit" id="form-submit-btn" class="primary-btn submit-btn">Generate Profile</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="screen-directory" class="screen-section hidden-layer">
+            <div class="directory-title">
+                <h2>Generated Profiles Directory</h2>
+            </div>
+            <div id="profile-grid" class="grid-layout">
+            </div>
+        </section>
+    </main>
+
+    <div id="profile-modal" class="modal-overlay hidden-layer">
+        <div class="modal-content">
+            <button id="close-modal" class="close-btn">&times;</button>
+            <div class="modal-header">
+                <div id="modal-avatar-wrapper"></div>
+                <h2 id="modal-name"></h2>
+            </div>
+            <div class="modal-body">
+                <p id="modal-bio" class="modal-bio-text"></p>
+                <div class="social-link-wrapper">
+                    <a id="modal-social-link" href="#" target="_blank">🔗 External Portfolio Link</a>
+                </div>
+                <div id="modal-skills" class="badges-wrapper"></div>
+                <div class="modal-actions">
+                    <button id="edit-profile-btn" class="secondary-btn">Edit Details</button>
+                    <button id="delete-profile-btn" class="danger-btn">Delete Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-notification" class="toast-box hidden-layer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
